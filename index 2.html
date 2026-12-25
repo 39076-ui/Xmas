@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style>
+<title>ต้นคริสต์มาสของเรา</title>
+<meta name="claude:search" content="การ์ดคริสต์มาสพาสเทลน่ารัก เขียนข้อความเอง สร้าง QR ให้คนพิเศษสแกน แต่งต้นคริสต์มาส เปิดไฟ แล้วเปิดซองอ่านการ์ด Cute interactive Christmas card maker with QR code.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@400;600&display=swap">
+<style>
+/* สติกเกอร์พาสเทล: ขอบหนา เงาแข็ง สามหน้า เขียน / เล่น / การ์ด */
+:root{--bg:#ffd9ec;--bg2:#e3d8ff;--ink:#4a2350;--hot:#ff5fa2;--mint:#a8ecd4;--lemon:#ffe66d;--paper:#fffdf8;color-scheme:light}
+html{min-height:100%}
+body{min-height:100%;margin:0;color:var(--ink);font-family:Itim,"Noto Sans Thai",sans-serif;font-size:16px;background:radial-gradient(#fff9 3px,transparent 4px) 0 0/34px 34px,linear-gradient(var(--bg),var(--bg2));background-color:var(--bg);overflow-x:hidden}
+section{max-width:420px;margin:0 auto;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px;align-items:center}
+h1{margin:0;font-size:1.7rem;font-weight:400;text-align:center;text-shadow:2px 2px 0 #fff}
+p{margin:0;text-align:center}
+.box{width:100%;box-sizing:border-box;background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);padding:16px;display:flex;flex-direction:column;gap:10px}
+label{display:flex;flex-direction:column;gap:4px}
+input,textarea{font:16px Mali,"Noto Sans Thai",cursive;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;width:100%;box-sizing:border-box}
+textarea{resize:vertical}
+button{font:inherit;color:var(--ink);cursor:pointer;background:#fff;border:3px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);padding:9px 20px}
+button:active{transform:translate(3px,3px);box-shadow:none}
+button:disabled{opacity:.45}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.hot{background:var(--hot);color:#fff;font-size:1.15rem}
+.mint{background:var(--mint)}
+.tray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.orn{width:48px;height:48px;padding:0;font-size:24px}
+.orn[aria-pressed=true]{background:var(--lemon)}
+#tree{width:100%;max-height:52vh;cursor:pointer;touch-action:manipulation}
+#hint{min-height:1.6em}
+.pop{animation:pop .4s cubic-bezier(.3,2,.6,1);transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(0)}}
+.bulb{opacity:.3}.lit .bulb{opacity:1;animation:tw .8s infinite alternate}.lit .bulb:nth-child(odd){animation-delay:.4s}
+@keyframes tw{to{opacity:.4}}
+#veil{position:fixed;inset:0;background:#4a2350b3;overflow:auto;display:flex;padding:28px 22px;z-index:3}
+#env,#card{margin:auto}
+#env{font-size:96px;border-radius:30px;line-height:1.3;animation:wig 1s ease-in-out infinite alternate}
+#env span{display:block;font-size:1.2rem}
+@keyframes wig{from{rotate:-4deg}to{rotate:4deg}}
+#card{position:relative;width:100%;max-width:320px;background:repeating-linear-gradient(var(--paper) 0 31px,#f3cfe0 31px 32px);border:3px solid var(--ink);border-radius:20px;box-shadow:7px 7px 0 var(--hot);padding:28px 20px 20px;font-family:Mali,"Noto Sans Thai",cursive;line-height:32px;animation:rise .6s cubic-bezier(.3,1.6,.6,1);box-sizing:border-box}
+@keyframes rise{from{transform:translateY(80px) scale(.6);opacity:0}}
+#card::before{content:"🎀";position:absolute;top:-24px;left:50%;translate:-50%;font-size:40px}
+#card h2{margin:0;font-size:1.4rem;line-height:32px;color:#d12a74;overflow-wrap:anywhere}
+#cmsg{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+#cfrom{text-align:right;overflow-wrap:anywhere}
+#card .tray{margin-top:14px;line-height:1.3}
+#qr{image-rendering:pixelated;width:100%;max-width:280px;align-self:center;border:3px solid var(--ink);border-radius:14px}
+.rain{position:fixed;top:-30px;pointer-events:none;animation:fall linear infinite;z-index:1;opacity:.75}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.stage{position:fixed;inset:0;z-index:2;overflow:hidden;background:linear-gradient(var(--bg),var(--bg2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px}
+#catch{justify-content:flex-start;padding-top:40px}
+.heart{position:absolute;width:64px;height:64px;padding:0;border:0;background:none;box-shadow:none;font-size:42px;transition:left .7s,top .7s}
+.gift{font-size:52px;width:92px;height:92px;padding:0;border-radius:24px;background:var(--mint)}
+#coupon{white-space:pre-line;line-height:2;background:linear-gradient(115deg,#ffd45c,#fff6c2 35%,#ffc93c 55%,#fff1a8 80%,#ffcf4d);border:3px solid var(--ink);outline:3px dashed #fff;outline-offset:-11px;border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:24px 22px;font-size:1.3rem;text-align:center;max-width:290px;animation:pop .5s cubic-bezier(.3,2,.6,1)}
+#ccoupon{text-align:center;color:#d12a74}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.rain{display:none}}
+</style>
+
+<section id="write" hidden>
+  <h1>💌 เขียนการ์ดถึงเขา</h1>
+  <div class="box">
+    <label>ถึงใคร<input id="to" maxlength="30" placeholder="ชื่อเล่นเขา"></label>
+    <label>ข้อความ<textarea id="msg" maxlength="220" rows="5" placeholder="อยากบอกอะไรเขา พิมพ์เลย"></textarea></label>
+    <label>จากใคร<input id="from" maxlength="30" placeholder="ชื่อเรา"></label>
+    <button id="try" class="mint">👀 ลองดูแบบที่เขาเห็น</button>
+  </div>
+  <div class="box">
+    <strong>ทำ QR ส่งให้เขา</strong>
+    <span>คัดลอกลิงก์ของหน้านี้จากช่องที่อยู่ของเบราว์เซอร์ แล้ววางตรงนี้</span>
+    <input id="link" aria-label="ลิงก์ของการ์ด" placeholder="https://..." inputmode="url">
+    <button id="make" class="hot">สร้าง QR</button>
+    <p id="err" role="alert"></p>
+    <img id="qr" alt="QR เปิดการ์ด" hidden>
+    <p id="after" hidden>แคปจอเก็บ QR แล้วลองสแกนเองก่อนส่งนะ<br>ถ้าแก้ข้อความ ต้องสร้าง QR ใหม่</p>
+  </div>
+</section>
+
+<section id="play" hidden>
+  <h1 id="title"></h1>
+  <p id="hint" aria-live="polite"></p>
+  <svg id="tree" viewBox="0 0 300 370" role="img" aria-label="ต้นคริสต์มาส แตะเพื่อติดสติกเกอร์">
+    <g stroke="#4a2350" stroke-width="4" stroke-linejoin="round">
+      <rect x="130" y="305" width="40" height="45" rx="8" fill="#c98a6b"/>
+      <g id="leaves" fill="#a8ecd4">
+        <path d="M150 140L270 305q-20 28-48 8q-24 28-48 6q-24 28-48 0q-28 20-48-8q-26 16-48-6Z"/>
+        <path d="M150 90L242 230q-22 24-46 6q-23 26-46 2q-23 24-46-2q-24 18-46-6Z" fill="#bdf3df"/>
+        <path d="M150 48L214 155q-20 22-43 5q-21 22-42 0q-23 17-43-5Z" fill="#d2f9ea"/>
+      </g>
+      <g transform="translate(150 45)"><path id="star" d="M0-36l11 22 24 4-17 17 4 25-22-12-22 12 4-25-17-17 24-4z" fill="#fff" stroke-dasharray="6 5"/></g>
+    </g>
+    <g fill="#4a2350"><circle cx="134" cy="275" r="4.500"/><circle cx="166" cy="275" r="4.500"/></g>
+    <path d="M142 284q8 9 16 0" fill="none" stroke="#4a2350" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#ff9cc4"><ellipse cx="119" cy="285" rx="9" ry="5"/><ellipse cx="181" cy="285" rx="9" ry="5"/></g>
+    <g id="lights" stroke="#4a2350" stroke-width="2"></g><g id="deco"></g>
+  </svg>
+  <div class="tray" id="tray"></div>
+  <button class="hot" id="go" disabled>วางดาว ⭐</button>
+  <div class="tray"><button id="snd">🔇 เปิดเพลง</button><button id="back" hidden>✏️ กลับไปแก้</button></div>
+</section>
+
+<div id="catch" class="stage" hidden>
+  <h1>จับหัวใจให้ครบ 5 ดวง 💗</h1><p id="score" aria-live="polite"></p>
+</div>
+
+<div id="gifts" class="stage" hidden>
+  <h1>เลือกของขวัญ 1 กล่อง 🎁</h1>
+  <div class="tray" id="boxes"><button class="gift" aria-label="กล่องที่ 1">🎁</button><button class="gift" aria-label="กล่องที่ 2">🎁</button><button class="gift" aria-label="กล่องที่ 3">🎁</button></div>
+  <div id="coupon" role="status" hidden></div>
+  <button class="hot" id="next" hidden>อ่านการ์ด 💌</button>
+</div>
+
+<div id="veil" hidden>
+  <button id="env">💌<span>มีจดหมายลับ แตะเปิด</span></button>
+  <div id="card" role="dialog" aria-label="การ์ดคริสต์มาส"><h2 id="cto"></h2><p id="cmsg"></p><p id="cfrom"></p><p id="ccoupon"></p><div class="tray"><button id="close">ดูต้นไม้</button></div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+// ข้อความถูกเก็บในลิงก์: ภาษาไทยใช้ 1 ไบต์ต่อตัวอักษร
+function pack(parts){let h='';const put=b=>h+=b.toString(16).padStart(2,'0');
+ for(const ch of parts.map(s=>s.replace(/[\x00\x01]/g,'')).join('\x01')){const c=ch.codePointAt(0);
+  if(c<128)put(c);else if(c>=0xE00&&c<0xE80)put(c-0xD80);else{put(0);put(c>>16);put(c>>8&255);put(c&255)}}
+ return 'c'+h}
+function unpack(s){if(!/^c([0-9a-f]{2})+$/.test(s))return null;
+ const b=s.slice(1).match(/../g).map(v=>parseInt(v,16));let t='';
+ try{for(let i=0;i<b.length;i++){const v=b[i];if(v===0){t+=String.fromCodePoint(b[i+1]<<16|b[i+2]<<8|b[i+3]);i+=3}else t+=String.fromCharCode(v<128?v:v+0xD80)}}catch(e){return null}
+ const p=t.split('\x01');return p.length===3?p:null}
+const got=unpack(location.hash.slice(1));
+const draft=()=>['to','msg','from'].map(i=>$(i).value.trim());
+try{const d=JSON.parse(localStorage.getItem('card'));['to','msg','from'].forEach((k,i)=>$(k).value=d[i]||'')}catch(e){}
+['to','msg','from'].forEach(k=>$(k).addEventListener('input',()=>{$('qr').hidden=$('after').hidden=true;try{localStorage.setItem('card',JSON.stringify(draft()))}catch(e){}}));
+$('make').onclick=()=>{
+ const url=($('link').value.match(/https:\/\/[^\s#]+/)||[''])[0];$('qr').hidden=$('after').hidden=true;
+ const bad=!draft()[1]?'ยังไม่ได้เขียนข้อความเลยนะ':!url?'วางลิงก์เว็บของการ์ดก่อนนะ (ขึ้นต้น https://)':'';
+ $('err').textContent=bad;if(bad)return;
+ if(typeof qrcode=='undefined'){$('err').textContent='ตัวทำ QR โหลดไม่ขึ้น ลองรีเฟรชหน้า หรือเปิดในเบราว์เซอร์';return}
+ try{const q=qrcode(0,'L');q.addData(url+'#'+pack(draft()));q.make();$('qr').src=q.createDataURL(5,20);$('qr').hidden=$('after').hidden=false}
+ catch(e){$('err').textContent='สร้าง QR ไม่ได้ ลองย่อข้อความให้สั้นลงหน่อย'}};
+
+let pick=0,count=0,stage=0,data;
+const items=[['🎀','โบว์'],['🍓','สตรอว์เบอร์รี'],['🧸','หมี'],['💖','หัวใจ'],['🍭','อมยิ้ม'],['🦋','ผีเสื้อ']];
+items.forEach(([e,n],i)=>{const b=document.createElement('button');b.className='orn';b.textContent=e;b.setAttribute('aria-label',n);b.setAttribute('aria-pressed',i==0);
+ b.onclick=ev=>{pick=i;[...$('tray').children].forEach((c,j)=>c.setAttribute('aria-pressed',j==i));if(ev.detail===0&&stage<2)hang(150+Math.random()*80-40,180+Math.random()*80)};$('tray').append(b)});
+function el(tag,a,p){const n=document.createElementNS(NS,tag);for(const k in a)n.setAttribute(k,a[k]);p.append(n);return n}
+[[132,128],[168,140],[100,214],[140,222],[180,212],[206,222],[62,298],[100,302],[150,312],[200,302],[240,298]].forEach(([cx,cy],i)=>el('circle',{cx,cy,r:6,class:'bulb',fill:['#ffe66d','#ff5fa2','#8fd8ff'][i%3]},$('lights')));
+function hint(){$('hint').textContent=stage==0?(count<5?`เลือกสติกเกอร์ แล้วแตะบนต้นไม้ อีก ${5-count} อัน`:'น่ารักมาก! กดวางดาวได้เลย'):stage==1?'เปิดไฟกันเถอะ':'ว้าว สว่างแล้ว ✨';$('go').disabled=stage==0&&count<5}
+function hang(x,y){if(count>=30)return;el('text',{x,y,'font-size':28,'text-anchor':'middle','dominant-baseline':'central',class:'pop'},$('deco')).textContent=items[pick][0];count++;tone(880+count*25,0,.25);hint()}
+$('tree').onclick=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('tree').getScreenCTM().inverse());
+ if([...$('leaves').children].some(l=>l.isPointInFill(p)))hang(p.x,p.y);else $('hint').textContent='แตะตรงต้นสีเขียวนะ'};
+let timer,mover,prize='';
+const prizes=['🧋 ชานม 1 แก้ว เพิ่มมุกได้ไม่อั้น','🍟 เลี้ยงขนมหลังเลิกเรียน 1 รอบ','📚 ช่วยติวก่อนสอบ 1 วิชา พร้อมกำลังใจ'];
+function hearts(){const box=$('catch');let n=0;box.hidden=false;box.querySelectorAll('.heart').forEach(h=>h.remove());$('score').textContent='0 / 5';
+ const move=h=>{h.style.left=5+Math.random()*72+'%';h.style.top=22+Math.random()*64+'%'};
+ for(let i=0;i<3;i++){const h=document.createElement('button');h.className='heart';h.textContent='💗';h.setAttribute('aria-label','หัวใจ');move(h);box.append(h);
+  h.onclick=()=>{if(n>=5)return;n++;$('score').textContent=n+' / 5';tone(700+n*90,0,.25);move(h);if(n==5){clearInterval(mover);timer=setTimeout(()=>box.hidden=true,500)}}}
+ mover=setInterval(()=>box.querySelectorAll('.heart').forEach(move),1300)}
+function gifts(){$('veil').hidden=true;$('gifts').hidden=false;$('coupon').hidden=$('next').hidden=!prize;$('boxes').hidden=!!prize}
+[...$('boxes').children].forEach((b,i)=>b.onclick=()=>{prize=prizes[i];$('coupon').textContent='✨ GOLDEN TICKET ✨\n'+prize+'\nใช้ได้ตลอดปี 2027';$('coupon').hidden=$('next').hidden=false;$('boxes').hidden=true;tone(1319,0,.5);$('next').focus()});
+$('next').onclick=()=>{$('gifts').hidden=true;$('go').textContent='อ่านการ์ด 💌';open(false)};
+function show(id){$('catch').hidden=$('gifts').hidden=true;clearInterval(mover);$('write').hidden=id!='write';$('play').hidden=id!='play';$('veil').hidden=true;clearTimeout(timer);scrollTo(0,0)}
+function start(d){data=d;count=stage=0;prize='';$('boxes').hidden=false;$('deco').textContent='';$('tree').classList.remove('lit');
+ const s=$('star');s.setAttribute('fill','#fff');s.setAttribute('stroke-dasharray','6 5');$('go').textContent='วางดาว ⭐';
+ $('title').textContent=(d[0]?d[0]+' ':'')+'มาแต่งต้นไม้กัน 🎄';$('back').hidden=!!got;show('play');hint();hearts()}
+function open(card){$('veil').hidden=false;$('env').hidden=card;$('card').hidden=!card;
+ $('cto').textContent=data[0]?'ถึง '+data[0]:'Merry Christmas';$('cmsg').textContent=data[1]||'สุขสันต์วันคริสต์มาสนะ 💖';$('cfrom').textContent=data[2]?'จาก '+data[2]:'';
+ $('ccoupon').textContent=prize?'🎟️ '+prize:'';$(card?'close':'env').focus()}
+$('go').onclick=()=>{
+ if(stage==0){stage=1;const s=$('star');s.setAttribute('fill','#ffe66d');s.removeAttribute('stroke-dasharray');s.classList.add('pop');$('go').textContent='เปิดไฟ 💡';tone(1319,0,.6)}
+ else if(stage==1){stage=2;$('tree').classList.add('lit');$('go').textContent='ของขวัญ 🎁';jingle();timer=setTimeout(gifts,2000)}
+ else{clearTimeout(timer);prize?open(true):gifts()}
+ hint()};
+$('env').onclick=()=>{jingle();open(true)};
+$('close').onclick=()=>$('veil').hidden=true;
+$('try').onclick=()=>start(draft());
+$('back').onclick=()=>show('write');
+let ac,on=false,busy=0;
+function tone(f,d,len){if(!on)return;const t=ac.currentTime+d,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
+function jingle(){if(!on||Date.now()<busy)return;busy=Date.now()+4500;const E=659,G=784,C=523,D=587;
+ [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4]].reduce((d,[f,l])=>(tone(f,d,l*.28+.2),d+l*.24),0)}
+$('snd').onclick=()=>{on=!on;if(on){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();jingle()}else busy=0;$('snd').textContent=on?'🔊 ปิดเพลง':'🔇 เปิดเพลง'};
+for(let i=0;i<14;i++){const s=document.createElement('span');s.className='rain';s.textContent=['❄️','💗','✨'][i%3];s.style.left=Math.random()*96+'%';s.style.animationDuration=7+Math.random()*7+'s';s.style.animationDelay=-Math.random()*12+'s';document.body.append(s)}
+addEventListener('hashchange',()=>location.reload());
+got?start(got):show('write');
+</script>
